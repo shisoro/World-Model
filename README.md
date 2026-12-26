@@ -29,6 +29,8 @@ uv run train_controller.py     # CMA-ES で操作を決める線形層を探索
 uv run evaluate_controller.py  # 独立した 100 コースで平均報酬と標準偏差を表示
 ```
 
+[著者の収集手順](https://github.com/hardmaru/WorldModelsExperiments/tree/master/carracing) に合わせ、ランダム走行を複数プロセスで収集する。config.py の collect_workers で並列数を指定する（既定は論理 CPU 数と 8 の小さい方、1 で逐次実行）。保存完了順にファイル名とフレーム数を表示する。シードは走行番号で決まり、並列数には依存しない。
+
 モデル定義は vae.py、mdn_rnn.py、controller.py に分けた。重みは models/ に保存する。latest.npy は直近世代の首位、controller.npy は検証平均が最高の個体。収集済みの同名ファイルは再利用する。収集条件を変える場合は data/ と models/ を退避する。学習は毎回初期化するため、再学習した段階以降は順に再実行する。
 
 ## 設定の根拠
