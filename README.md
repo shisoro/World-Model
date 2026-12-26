@@ -39,7 +39,7 @@ uv run evaluate_controller.py  # 独立した 100 コースで平均報酬と標
 - 著者の [VAE](https://github.com/hardmaru/WorldModelsExperiments/blob/master/carracing/vae_train.py)、[RNN](https://github.com/hardmaru/WorldModelsExperiments/blob/master/carracing/rnn_train.py)、[CMA-ES](https://github.com/hardmaru/WorldModelsExperiments/blob/master/carracing/train.py) から、バッチ各 100、学習率 0.0001 と 0.001、KL 下限係数 0.5、勾配クリップ 1、初期標準偏差 0.1 を補った。公開コードの 10 エポックと 4,000 更新より論文の学習回数を優先した。
 - 本実装では上部 84 行を 64×64 に縮小する。最大 1,000 フレームから 999 遷移を作り、短い走行のパディングは損失から除く。乱数の初期値は 42。旧 Gym の v0 とは環境や前処理が異なり、同じ報酬や最適性は保証されない。
 
-最大 1,000 万枚の画像は圧縮前で約 123 GB。潜在分布だけでも約 2.6 GB を使う。Controller は逐次実行で、検証を除いても約 184 万走行になる。まず短縮テストを推奨する。
+最大 1,000 万枚の画像は圧縮前で約 123 GB。潜在分布だけでも約 2.6 GB を使う。Controller の学習は検証を除いても約 184 万走行になる。config.py の controller_workers（既定は最大 16）で同時走行数を指定する。各プロセスで環境と画像前処理を実行し、親プロセスで VAE と LSTM の推論をまとめて行う。並列数や実行デバイスにより浮動小数点の丸め誤差で走行結果が変わる場合がある。まず短縮テストを推奨する。
 
 ## Git
 

@@ -22,10 +22,11 @@ class Config:
     rnn_lr: float = 1e-3
     clip: float = 1.0
     rnn_epochs: int = 20
+    controller_workers: int = min(16, os.cpu_count() or 1)
     population: int = 64
     trials: int = 16
     sigma: float = 0.1
-    generations: int = 1800
+    generations: int = 100  # original 1800
     check_every: int = 25
     validation: int = 1024
     tests: int = 100
