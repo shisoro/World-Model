@@ -9,7 +9,7 @@ class Config:
     env: str = "CarRacing-v3"
     seed: int = 42
     episodes: int = 10_000
-    collect_workers: int = min(8, os.cpu_count() or 1)
+    collect_workers: int = min(16, os.cpu_count() or 1)
     frames: int = 1000
     latent: int = 32
     vae_batch: int = 100
