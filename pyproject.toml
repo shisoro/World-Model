@@ -3,7 +3,7 @@ name = "world-model"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "tensorflow>=2.18,<2.22",
+    "tensorflow[and-cuda]>=2.18,<2.22",
     "gymnasium[box2d]>=1.2,<2",
     "numpy>=1.26",
     "cma>=4,<5",

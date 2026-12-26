@@ -9,6 +9,8 @@ Python 3.12 と uv を使用する。
 ```sh
 cd /home/amou/Research
 uv sync --locked
+. ./gpu_env.sh
+uv run --locked python -c "import tensorflow as tf; devices=tf.config.list_physical_devices('GPU'); assert devices, 'TensorFlow GPU was not detected'; print('GPU:', ', '.join(device.name for device in devices))"
 sh smoke_test.sh
 ```
 
